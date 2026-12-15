@@ -26,6 +26,12 @@ const coreSchema = z.object({
     .regex(/^[A-Z]{3}$/, "Use a 3-letter ISO 4217 code, such as PHP or USD")
     .default("PHP"),
   VERCEL_ENV: z.enum(["development", "preview", "production"]).optional(),
+  // Demo staff and admin can look but not save. Default: on for Vercel production only.
+  // An empty value (as copied from .env.example) means unset.
+  DEMO_READ_ONLY: z.preprocess(
+    (value) => (value === "" ? undefined : value),
+    z.enum(["true", "false"]).optional(),
+  ),
 });
 
 export const serviceSchemas = {

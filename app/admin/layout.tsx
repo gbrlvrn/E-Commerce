@@ -6,6 +6,7 @@ import { CommandPalette } from "@/components/admin/command-palette";
 import { AdminRoleProvider } from "@/components/layout/admin/admin-role";
 import { AdminSidebar } from "@/components/layout/admin/admin-sidebar";
 import { AdminTopbar } from "@/components/layout/admin/admin-topbar";
+import { DemoBanner } from "@/components/layout/admin/demo-banner";
 import { UserMenu } from "@/components/layout/admin/user-menu";
 import { Skeleton } from "@/components/ui/skeleton";
 import { can } from "@/lib/auth/permissions";
@@ -48,6 +49,9 @@ export default function AdminLayout({ children }: LayoutProps<"/admin">) {
               </>
             }
           />
+          <Suspense fallback={null}>
+            <DemoBanner />
+          </Suspense>
           <main id="main" tabIndex={-1} className="flex-1 px-4 py-8 outline-none md:px-8 print:p-0">
             {children}
           </main>

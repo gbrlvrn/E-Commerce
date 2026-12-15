@@ -144,7 +144,10 @@ pnpm dev
 
 ### Demo accounts
 
-All use the password `demo1234`. Demo passwords can't be reset, and reseeding restores everything.
+All use the password `demo1234`. Demo passwords can't be reset, and reseeding restores everything. On the live site
+the demo staff and admin are read-only: they can open every admin page, but saving anything is refused on the server
+(`DEMO_READ_ONLY`, on by default for Vercel production). The demo customer can shop and check out with Stripe test
+cards.
 
 | Email               | Role     | Can                                                         |
 | ------------------- | -------- | ----------------------------------------------------------- |
@@ -289,18 +292,19 @@ the before and after values.
 Every variable is validated by [`lib/env.ts`](lib/env.ts). On a Vercel production deploy every service is required,
 so a missing key fails the build instead of a checkout.
 
-| Variable                                             | Needed         | What for                                                       |
-| ---------------------------------------------------- | -------------- | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                               | Always         | Canonical URLs, OG images, Stripe redirects                    |
-| `NEXT_PUBLIC_CURRENCY`                               | Always (`PHP`) | Display and Stripe currency                                    |
-| `DATABASE_URL`                                       | Always         | Postgres (Docker locally, Neon pooled URL in production)       |
-| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`              | Always         | Session signing and auth callbacks; also signs the cart cookie |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`           | Optional       | "Continue with Google"; the button hides without them          |
-| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`         | Checkout       | Test-mode Checkout Sessions, refunds and webhook signatures    |
-| `RESEND_API_KEY`, `EMAIL_FROM`                       | Production     | Emails; logged to the console locally without them             |
-| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Production     | Shared rate limits; in-memory locally                          |
-| `BLOB_READ_WRITE_TOKEN`                              | Production     | Product image uploads; a local `.uploads` folder otherwise     |
-| `CRON_SECRET`                                        | Production     | Authenticates Vercel Cron on `/api/cron/daily`                 |
+| Variable                                             | Needed         | What for                                                                           |
+| ---------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                               | Always         | Canonical URLs, OG images, Stripe redirects                                        |
+| `NEXT_PUBLIC_CURRENCY`                               | Always (`PHP`) | Display and Stripe currency                                                        |
+| `DATABASE_URL`                                       | Always         | Postgres (Docker locally, Neon pooled URL in production)                           |
+| `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`              | Always         | Session signing and auth callbacks; also signs the cart cookie                     |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`           | Optional       | "Continue with Google"; the button hides without them                              |
+| `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`         | Checkout       | Test-mode Checkout Sessions, refunds and webhook signatures                        |
+| `RESEND_API_KEY`, `EMAIL_FROM`                       | Production     | Emails; logged to the console locally without them                                 |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Production     | Shared rate limits; in-memory locally                                              |
+| `BLOB_READ_WRITE_TOKEN`                              | Production     | Product image uploads; a local `.uploads` folder otherwise                         |
+| `DEMO_READ_ONLY`                                     | Optional       | `true`/`false`; demo staff and admin are read-only on Vercel production by default |
+| `CRON_SECRET`                                        | Production     | Authenticates Vercel Cron on `/api/cron/daily`                                     |
 
 ## Deploy
 

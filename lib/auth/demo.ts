@@ -45,3 +45,17 @@ export function isUndeliverableEmail(email: string): boolean {
   const domain = email.trim().toLowerCase().split("@")[1] ?? "";
   return isDemoEmail(email) || /(^|\.)example\.(com|net|org)$/.test(domain);
 }
+
+/**
+ * The demo sign-ins are public, so on the live site the demo staff and admin
+ * can open every admin page but not save anything (no edits, refunds or
+ * invite emails). On for Vercel production; DEMO_READ_ONLY=true or false
+ * overrides that anywhere. The demo customer can always shop and check out.
+ */
+export function demoAdminIsReadOnly(vercelEnv: string | undefined, flag: string | undefined): boolean {
+  if (flag === "true") return true;
+  if (flag === "false") return false;
+  return vercelEnv === "production";
+}
+
+export const DEMO_READ_ONLY_MESSAGE = "Demo accounts can look around but can't save changes.";

@@ -2,15 +2,18 @@ import "server-only";
 
 import { redirect } from "next/navigation";
 
+import { DEMO_READ_ONLY_MESSAGE, demoAdminIsReadOnly, isDemoEmail } from "@/lib/auth/demo";
 import { can, type Permission } from "@/lib/auth/permissions";
 import { authorize, AuthorizationError, type CurrentUser, getCurrentUser } from "@/lib/auth/session";
+import { env } from "@/lib/env";
 import { rateLimit, retryMessage } from "@/lib/rate-limit";
 
 type ActorResult = { user: CurrentUser; error?: never } | { user?: never; error: string };
 
 /**
  * The first line of every admin Server Action: is this person signed in, does
- * their role allow this, and are they within the rate limit. Returns a message
+ * their role allow this, are they not a read-only demo account (see
+ * lib/auth/demo.ts), and are they within the rate limit. Returns a message
  * instead of throwing so the action can hand it back as a Result.
  */
 export async function adminActor(permission: Permission): Promise<ActorResult> {
@@ -20,6 +23,9 @@ export async function adminActor(permission: Permission): Promise<ActorResult> {
   } catch (error) {
     if (error instanceof AuthorizationError) return { error: error.message };
     throw error;
+  }
+  if (isDemoEmail(user.email) && demoAdminIsReadOnly(env.VERCEL_ENV, env.DEMO_READ_ONLY)) {
+    return { error: DEMO_READ_ONLY_MESSAGE };
   }
   const limit = await rateLimit("admin", user.id);
   if (!limit.success) return { error: retryMessage(limit.retryAfter) };
