@@ -1,0 +1,8 @@
+.next
+node_modules
+pnpm-lock.yaml
+next-env.d.ts
+coverage
+playwright-report
+test-results
+e2e/.auth

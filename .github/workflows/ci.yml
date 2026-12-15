@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Typecheck, lint, test, build, E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: nordclay
+          POSTGRES_PASSWORD: nordclay
+          POSTGRES_DB: nordclay
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nordclay"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      # CI-only values: a throwaway database and a secret that signs nothing real.
+      DATABASE_URL: postgresql://nordclay:nordclay@localhost:5432/nordclay
+      BETTER_AUTH_SECRET: ci-only-secret-that-signs-nothing-real-0000
+      BETTER_AUTH_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint and design token check
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm format:check
+
+      - name: Contrast check
+        run: pnpm contrast
+
+      - name: Migrations and seed
+        run: pnpm db:migrate && pnpm db:seed
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      # End-to-end tests against this production build: their own seeded database
+      # (nordclay_e2e on the same Postgres) and a local fake of Stripe, so no secrets.
+      - name: Install Playwright's Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: pnpm test:e2e
+
+      - name: Upload the Playwright report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

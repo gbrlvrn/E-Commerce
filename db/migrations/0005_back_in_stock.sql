@@ -1,0 +1,2 @@
+ALTER TABLE "stock_notifications" ADD COLUMN "attempts" smallint DEFAULT 0 NOT NULL;--> statement-breakpoint
+CREATE INDEX "stock_notifications_variant_id_index" ON "stock_notifications" USING btree ("variant_id") WHERE "stock_notifications"."notified_at" is null;

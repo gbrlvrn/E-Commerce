@@ -1,0 +1,5 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+  # drizzle-kit bundles TypeScript configs with esbuild, whose install script verifies its binary.
+  esbuild: true

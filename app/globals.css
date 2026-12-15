@@ -1,0 +1,482 @@
+@import "tailwindcss";
+
+/*
+ * Nord & Clay design tokens.
+ * Color values must match lib/design/tokens.ts (enforced by a unit test).
+ * Tailwind's default palettes, spacing, radii, shadows and type sizes are
+ * reset so only values from the design system can be used.
+ */
+
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #efece5;
+  --border: #e2ded5;
+  --border-strong: #cfc9bd;
+  --control: #8a857b;
+  --ink: #161513;
+  --ink-muted: #5e5a52;
+  --ink-subtle: #6e6a62;
+
+  --accent: #b5532e;
+  --accent-hover: #9c4626;
+  --accent-fg: #ffffff;
+  --accent-soft: #f4e4dc;
+  /* Two-series charts (new vs returning). Checked with the dataviz palette validator on white:
+     lightness, chroma, colour-blind separation and 3:1 contrast all pass. */
+  --chart-1: #2370cd;
+  --chart-2: #b5532e;
+
+  --success: #2f6b4f;
+  --success-soft: #e3f0e8;
+  --warning: #8a5f10;
+  --warning-soft: #f7eed8;
+  --danger: #b42318;
+  --danger-soft: #fbe7e5;
+  --info: #2b5b84;
+  --info-soft: #e2ecf5;
+
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 150ms;
+  --dur-base: 250ms;
+  --dur-slow: 450ms;
+
+  --header-height: 64px;
+  --gutter: 24px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 48px;
+  }
+}
+
+@theme {
+  /* Reset Tailwind defaults so only system values exist. */
+  --color-*: initial;
+  --spacing: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+  --animate-*: initial;
+  --blur-*: initial;
+
+  /* Color */
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-control: var(--control);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-scrim: rgb(22 21 19 / 0.4);
+
+  /*
+   * Spacing scale (4px base): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
+   * Keys follow Tailwind numbering so p-4 is still 16px.
+   * `touch` (44px) is a minimum size for hit targets, not a spacing value.
+   */
+  --spacing-0: 0px;
+  --spacing-px: 1px;
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+  --spacing-touch: 44px;
+  --spacing-gutter: var(--gutter);
+  --spacing-header: var(--header-height);
+
+  --container-prose: 68ch;
+  --container-content: 1440px;
+
+  /* Radius */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* One soft elevation for floating layers only. */
+  --shadow-float: 0 12px 32px -12px rgb(22 21 19 / 0.18), 0 2px 6px -2px rgb(22 21 19 / 0.08);
+
+  /* Type */
+  --font-display: var(--font-instrument-serif), "Times New Roman", serif;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --text-xs: 12px;
+  --text-xs--line-height: 1.5;
+  --text-sm: 14px;
+  --text-sm--line-height: 1.5;
+  --text-base: 16px;
+  --text-base--line-height: 1.6;
+  --text-md: 18px;
+  --text-md--line-height: 1.55;
+  --text-lg: 20px;
+  --text-lg--line-height: 1.45;
+  --text-xl: 24px;
+  --text-xl--line-height: 1.3;
+  --text-2xl: clamp(26px, 1.5rem + 0.6vw, 32px);
+  --text-2xl--line-height: 1.2;
+  --text-3xl: clamp(34px, 1.6rem + 2vw, 48px);
+  --text-3xl--line-height: 1.1;
+  --text-4xl: clamp(42px, 1.7rem + 3.6vw, 64px);
+  --text-4xl--line-height: 1.05;
+  --text-5xl: clamp(52px, 1.8rem + 5.6vw, 88px);
+  --text-5xl--line-height: 1.02;
+
+  --tracking-display: -0.02em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --animate-shimmer: shimmer 1.6s var(--ease-in-out) infinite;
+  --animate-spin: spin 0.8s linear infinite;
+  --animate-fade-in: fade-in var(--dur-base) var(--ease-out);
+  --animate-fade-out: fade-out var(--dur-fast) var(--ease-out) forwards;
+  --animate-pop-in: pop-in var(--dur-base) var(--ease-out);
+  --animate-pop-out: pop-out var(--dur-fast) var(--ease-out) forwards;
+  --animate-sheet-in-right: sheet-in-right var(--dur-slow) var(--ease-out);
+  --animate-sheet-out-right: sheet-out-right var(--dur-base) var(--ease-in-out) forwards;
+  --animate-sheet-in-left: sheet-in-left var(--dur-slow) var(--ease-out);
+  --animate-sheet-out-left: sheet-out-left var(--dur-base) var(--ease-in-out) forwards;
+  --animate-sheet-in-bottom: sheet-in-bottom var(--dur-slow) var(--ease-out);
+  --animate-sheet-out-bottom: sheet-out-bottom var(--dur-base) var(--ease-in-out) forwards;
+  --animate-accordion-down: accordion-down var(--dur-base) var(--ease-out);
+  --animate-accordion-up: accordion-up var(--dur-base) var(--ease-out);
+
+  @keyframes shimmer {
+    from {
+      background-position: 150% 0;
+    }
+    to {
+      background-position: -50% 0;
+    }
+  }
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Utilities that need more than one declaration. */
+@utility focus-ring {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Horizontally scrolling tab rows: still scroll by touch, wheel and keyboard, without a bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility press {
+  transition-property: transform, background-color, color, border-color, opacity;
+  transition-duration: var(--dur-fast);
+  transition-timing-function: var(--ease-out);
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    transform: scale(0.98);
+  }
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    border-color: var(--border);
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-size: var(--text-base);
+    line-height: 1.6;
+  }
+
+  /* Keyboard focus is always visible; mouse focus is not. */
+  :focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
+  ::selection {
+    background: var(--accent-soft);
+    color: var(--ink);
+  }
+
+  ::placeholder {
+    color: var(--ink-subtle);
+    opacity: 1;
+  }
+
+  /*
+   * Storefront page transitions (React <ViewTransition>, see
+   * components/motion/page-transition.tsx). The admin swaps pages instantly:
+   * staff move between screens all day and motion would slow them down.
+   */
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-old(.page-out) {
+    animation: var(--dur-fast) var(--ease-out) both page-fade reverse;
+  }
+  ::view-transition-new(.page-in) {
+    animation:
+      var(--dur-slow) var(--ease-out) var(--dur-fast) both page-fade,
+      var(--dur-slow) var(--ease-out) var(--dur-fast) both page-rise;
+  }
+  ::view-transition-group(site-header) {
+    animation: none;
+    z-index: 100;
+  }
+  ::view-transition-old(site-header) {
+    display: none;
+  }
+  ::view-transition-new(site-header) {
+    animation: none;
+  }
+}
+
+/*
+ * Toasts sit bottom-right, where the admin forms keep their sticky save bar
+ * (data-sticky-actions). On those pages they float above it instead of
+ * covering the Save button. Sonner sets the offsets inline, hence !important.
+ */
+body:has([data-sticky-actions]) [data-sonner-toaster][data-y-position="bottom"] {
+  --offset-bottom: 88px !important;
+  --mobile-offset-bottom: 88px !important;
+}
+
+/* Home hero (features/home/hero.tsx): CSS so it runs before hydration. */
+.hero-line {
+  animation: hero-line 450ms var(--ease-out) var(--hero-line-delay, 100ms) both;
+}
+.hero-settle {
+  animation: hero-settle 1200ms var(--ease-out) both;
+}
+@keyframes hero-line {
+  from {
+    clip-path: inset(0 0 100% 0);
+    translate: 0 40%;
+  }
+}
+@keyframes hero-settle {
+  from {
+    scale: 1.04;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-line {
+    animation-name: fade-in;
+  }
+  .hero-settle {
+    animation: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes pop-out {
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+@keyframes sheet-in-right {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheet-out-right {
+  to {
+    transform: translateX(100%);
+  }
+}
+@keyframes sheet-in-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sheet-out-left {
+  to {
+    transform: translateX(-100%);
+  }
+}
+@keyframes sheet-in-bottom {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out-bottom {
+  to {
+    transform: translateY(100%);
+  }
+}
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    transform: translateY(8px);
+  }
+}
+
+/*
+ * Reduced motion: movement becomes an opacity fade of 150ms or less.
+ * Lenis is disabled in JS; Motion components follow MotionConfig reducedMotion="user".
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 150ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 150ms !important;
+    scroll-behavior: auto !important;
+  }
+  .press:active {
+    transform: none !important;
+  }
+  .animate-shimmer {
+    animation: none !important;
+  }
+  /* A spinner is status information, so it keeps turning, just slower. */
+  .animate-spin {
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+  }
+  ::view-transition-new(.page-in) {
+    animation: 150ms linear both page-fade !important;
+  }
+
+  /* Same names, opacity only: drawers and popovers fade instead of moving. */
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-in-right {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-out-right {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-in-left {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-out-left {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-in-bottom {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes sheet-out-bottom {
+    to {
+      opacity: 0;
+    }
+  }
+  ::view-transition-old(.page-out) {
+    animation: 150ms linear both page-fade reverse !important;
+  }
+}

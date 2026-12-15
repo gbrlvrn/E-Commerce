@@ -1,0 +1,29 @@
+# Local development database. Production uses Neon (Phase 8); both are plain
+# PostgreSQL, so only DATABASE_URL changes.
+#
+#   docker compose up -d      start Postgres in the background
+#   docker compose down       stop it (data is kept in the named volume)
+#   docker compose down -v    stop it and delete all local data
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: nord-and-clay-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: nordclay
+      POSTGRES_PASSWORD: nordclay
+      POSTGRES_DB: nordclay
+    ports:
+      - "5432:5432"
+    volumes:
+      # Postgres 18 images keep data under /var/lib/postgresql (not .../data).
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nordclay -d nordclay"]
+      interval: 2s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  postgres-data:
