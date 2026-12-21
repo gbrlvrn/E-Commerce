@@ -9,7 +9,8 @@ import { z } from "zod";
  *   `serviceEnv("stripe")`. The app runs locally before every service is set
  *   up, and a missing key names the exact variable instead of failing deep
  *   inside an SDK.
- * - On Vercel production deployments every service is required at boot.
+ * - On Vercel production deployments required services are checked at boot.
+ *   Google sign-in and email delivery are optional.
  *
  * Server-only values must never be read in client components. Public values
  * (NEXT_PUBLIC_*) are inlined at build time by Next.js.
@@ -107,7 +108,7 @@ export function isServiceConfigured(service: Service): boolean {
 }
 
 /** Services a production deployment can run without. */
-const optionalInProduction = new Set<Service>(["google"]);
+const optionalInProduction = new Set<Service>(["google", "email"]);
 
 /** Called from next.config.ts. Production deployments need every required service configured. */
 export function validateEnvAtBoot(): void {

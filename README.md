@@ -300,7 +300,7 @@ so a missing key fails the build instead of a checkout.
 | `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`              | Always         | Session signing and auth callbacks; also signs the cart cookie                     |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`           | Optional       | "Continue with Google"; the button hides without them                              |
 | `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`         | Checkout       | Test-mode Checkout Sessions, refunds and webhook signatures                        |
-| `RESEND_API_KEY`, `EMAIL_FROM`                       | Production     | Emails; logged to the console locally without them                                 |
+| `RESEND_API_KEY`, `EMAIL_FROM`                       | Optional       | Emails; disabled on Vercel production and logged locally without them              |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Production     | Shared rate limits; in-memory locally                                              |
 | `BLOB_READ_WRITE_TOKEN`                              | Production     | Product image uploads; a local `.uploads` folder otherwise                         |
 | `DEMO_READ_ONLY`                                     | Optional       | `true`/`false`; demo staff and admin are read-only on Vercel production by default |
@@ -315,11 +315,14 @@ before each deploy) and the daily cron.
 2. Add Neon (Marketplace integration; use the pooled URL as `DATABASE_URL`), Upstash Redis and Vercel Blob. Each
    sets its own variables.
 3. Set `NEXT_PUBLIC_SITE_URL` and `BETTER_AUTH_URL` to the production URL, plus `BETTER_AUTH_SECRET`, `CRON_SECRET`,
-   the Stripe test keys, `RESEND_API_KEY` and `EMAIL_FROM`.
+   and the Stripe test keys. Optionally set `RESEND_API_KEY` and `EMAIL_FROM` to enable email delivery.
 4. Deploy, then seed once: `DATABASE_URL=<neon url> pnpm db:seed`.
 5. In Stripe (test mode), add a webhook endpoint at `/api/webhooks/stripe` for `checkout.session.completed`,
    `checkout.session.async_payment_succeeded` and `checkout.session.async_payment_failed`.
    Put its signing secret in `STRIPE_WEBHOOK_SECRET` and redeploy.
+
+Without Resend, the app can deploy, but password reset emails, contact form delivery, staff invitations
+and email notifications are unavailable. Production email attempts fail without logging message contents.
 
 ## Scripts
 
