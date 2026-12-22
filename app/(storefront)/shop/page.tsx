@@ -9,7 +9,7 @@ import { breadcrumbJsonLd, JsonLd } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Shop all",
   description:
-    "Handmade stoneware, linen and small objects from the Nord & Clay studio. Filter by glaze, material and price.",
+    "Handmade stoneware, linen and small objects from the Ecommerce studio. Filter by glaze, material and price.",
   alternates: { canonical: "/shop" },
 };
 

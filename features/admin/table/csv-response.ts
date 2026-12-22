@@ -12,7 +12,7 @@ export function csvResponse(
   return new Response(toCsv(header, rows), {
     headers: {
       "content-type": "text/csv; charset=utf-8",
-      "content-disposition": `attachment; filename="nord-and-clay-${name}-${day}.csv"`,
+      "content-disposition": `attachment; filename="ecommerce-${name}-${day}.csv"`,
       "cache-control": "no-store",
     },
   });

@@ -20,6 +20,26 @@ test.describe("reduced motion", () => {
     await page.goto("/");
     await expect(page.locator("html.lenis")).toHaveCount(0);
   });
+
+  test("collection changes fade and product cards do not move on hover", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("tab", { name: "Linen" }).click();
+    const panel = page.getByRole("tabpanel", { name: "Linen" });
+    expect(await panel.evaluate((element) => getComputedStyle(element).animationName)).toBe("fade-in");
+    const card = panel.getByRole("article").first();
+    await card.hover();
+    expect(await card.evaluate((element) => getComputedStyle(element).transform)).toBe("none");
+  });
+});
+
+test.describe("touch scrolling", () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } });
+
+  test("uses native scrolling even with motion enabled", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("tablist", { name: "Choose a collection" })).toBeVisible();
+    await expect(page.locator("html.lenis")).toHaveCount(0);
+  });
 });
 
 test("with motion allowed, Lenis is on (so the check above means something)", async ({ page }) => {

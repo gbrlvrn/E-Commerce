@@ -5,7 +5,7 @@ import { unsplashProfileUrl } from "@/lib/images/photos";
 
 export const metadata: Metadata = {
   title: "Photo credits",
-  description: "The photographers whose work appears on Nord & Clay.",
+  description: "The photographers whose work appears on Ecommerce.",
   alternates: { canonical: "/credits" },
 };
 
@@ -20,10 +20,10 @@ export default function CreditsPage() {
       <header className="flex max-w-prose flex-col gap-4">
         <h1 className="font-display text-4xl tracking-display">Photo credits</h1>
         <p className="text-base text-ink-muted">
-          Nord &amp; Clay is a fictional studio built as a portfolio project. Its {photoCount} photos are by{" "}
+          Ecommerce is a fictional studio built as a portfolio project. Its {photoCount} photos are by{" "}
           {credits.length} photographers on{" "}
           <a
-            href="https://unsplash.com/?utm_source=nord_and_clay&utm_medium=referral"
+            href="https://unsplash.com/?utm_source=ecommerce_demo&utm_medium=referral"
             className={linkClasses}
           >
             Unsplash

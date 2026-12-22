@@ -522,8 +522,7 @@ function SeoPreview({ siteUrl }: { siteUrl: string }) {
     ProductFormValues,
     ["seoTitle", "seoDescription", "name", "summary", "slug"]
   >({ name: ["seoTitle", "seoDescription", "name", "summary", "slug"] });
-  const title =
-    seoTitle.trim() || (name.trim() ? `${name.trim()} · Nord & Clay` : "Product name · Nord & Clay");
+  const title = seoTitle.trim() || (name.trim() ? `${name.trim()} · Ecommerce` : "Product name · Ecommerce");
   const description = seoDescription.trim() || summary.trim() || "The summary appears here.";
   const host = siteUrl.replace(/^https?:\/\//, "");
   return (

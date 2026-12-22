@@ -21,7 +21,7 @@ export const ogColors = {
 interface OgFont {
   name: string;
   data: ArrayBuffer;
-  weight: 400 | 500;
+  weight: 400 | 500 | 600;
   style: "normal";
 }
 
@@ -32,7 +32,7 @@ interface OgFont {
  * built-in sans, which is better than no image. Cached per family, weight
  * and text, so Google is asked once per distinct card.
  */
-async function loadGoogleFont(family: string, weight: 400 | 500, text: string): Promise<OgFont | null> {
+async function loadGoogleFont(family: string, weight: 400 | 500 | 600, text: string): Promise<OgFont | null> {
   "use cache";
   cacheLife("max");
   try {
@@ -48,12 +48,12 @@ async function loadGoogleFont(family: string, weight: 400 | 500, text: string): 
   }
 }
 
-/** Instrument Serif for the headline, Geist for the small print, both subset to `text`. */
+/** The same Inter family as the interface, subset to the text on each share image. */
 export async function ogFonts(text: string): Promise<OgFont[]> {
   const fonts = await Promise.all([
-    loadGoogleFont("Instrument Serif", 400, text),
-    loadGoogleFont("Geist", 400, text),
-    loadGoogleFont("Geist", 500, text),
+    loadGoogleFont("Inter", 400, text),
+    loadGoogleFont("Inter", 500, text),
+    loadGoogleFont("Inter", 600, text),
   ]);
   return fonts.filter((font): font is OgFont => font !== null);
 }
@@ -68,13 +68,13 @@ export function OgFooter({ tagline }: { tagline: string }) {
         justifyContent: "space-between",
         borderTop: `1px solid ${ogColors.border}`,
         paddingTop: 28,
-        fontFamily: "Geist",
+        fontFamily: "Inter",
         fontSize: 24,
         color: ogColors.muted,
       }}
     >
-      <span style={{ fontFamily: "Instrument Serif", fontSize: 36, color: ogColors.ink }}>
-        Nord &amp; Clay
+      <span style={{ fontFamily: "Inter", fontWeight: 600, fontSize: 32, color: ogColors.ink }}>
+        Ecommerce
       </span>
       <span>{tagline}</span>
     </div>

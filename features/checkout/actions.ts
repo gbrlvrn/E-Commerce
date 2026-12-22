@@ -90,7 +90,7 @@ export async function startCheckout(_previous: CheckoutState, formData: FormData
         // Prices include VAT, matching what the customer saw.
         tax_behavior: "inclusive",
         product_data: {
-          name: variant?.productName ?? "Nord & Clay piece",
+          name: variant?.productName ?? "Ecommerce piece",
           description: variant?.variantTitle,
           images: variant?.image ? [variant.image.url] : undefined,
           metadata: { variantId: line.variantId },

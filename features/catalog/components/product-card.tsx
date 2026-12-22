@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 
 import { Badge } from "@/components/ui/badge";
@@ -29,15 +30,28 @@ export function ProductCard({ product, variants, sizes, priority, className }: P
   const [cover, second] = product.images;
 
   return (
-    <article className={cn("group relative flex flex-col gap-3", className)}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-xs bg-surface-muted">
-        {cover ? <ProductImage image={cover} alt="" sizes={sizes} priority={priority} /> : null}
+    <article
+      className={cn(
+        "product-card group relative flex h-full flex-col rounded-lg border border-border bg-surface",
+        className,
+      )}
+    >
+      <div className="relative aspect-[4/5] overflow-hidden rounded-t-lg bg-surface-muted">
+        {cover ? (
+          <ProductImage
+            image={cover}
+            alt=""
+            sizes={sizes}
+            priority={priority}
+            className="product-card-photo"
+          />
+        ) : null}
         {second ? (
           <ProductImage
             image={second}
             alt=""
             sizes={sizes}
-            className="opacity-0 transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] pointer-fine:group-hover:opacity-100"
+            className="product-card-photo opacity-0 transition-opacity duration-[var(--dur-base)] ease-[var(--ease-out)] pointer-fine:group-focus-within:opacity-100 pointer-fine:group-hover:opacity-100"
           />
         ) : null}
         <div className="absolute top-2 left-2 flex gap-1">
@@ -47,14 +61,21 @@ export function ProductCard({ product, variants, sizes, priority, className }: P
             <Badge tone="accent">New</Badge>
           ) : null}
         </div>
+        <span
+          aria-hidden="true"
+          className="product-card-prompt absolute right-3 bottom-3 left-3 flex items-center justify-between gap-2 rounded-md bg-surface px-3 py-2 text-xs font-medium text-ink"
+        >
+          View piece
+          <ArrowUpRight size={16} />
+        </span>
       </div>
 
-      <div className="flex flex-col gap-1">
-        <h3 className="text-base text-ink">
+      <div className="flex flex-col gap-1 p-3 sm:p-4">
+        <h3 className="text-base font-medium break-words text-ink">
           {/* The whole card is clickable through this link's ::after. */}
           <Link
             href={`/products/${product.slug}`}
-            className="rounded-xs after:absolute after:inset-0 after:rounded-xs focus-visible:outline-none focus-visible:after:focus-ring"
+            className="rounded-lg after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:focus-ring"
           >
             {product.name}
           </Link>

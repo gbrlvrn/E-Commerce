@@ -43,6 +43,13 @@
       "when": 1797340689592,
       "tag": "0005_back_in_stock",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797940916599,
+      "tag": "0006_rename_brand",
+      "breakpoints": true
     }
   ]
 }

@@ -52,7 +52,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <span
             style={{
-              fontFamily: "Geist",
+              fontFamily: "Inter",
               fontWeight: 500,
               fontSize: 22,
               letterSpacing: 2,
@@ -63,18 +63,24 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             {product.material}
           </span>
           <span
-            style={{ fontFamily: "Instrument Serif", fontSize: 84, lineHeight: 1.02, color: ogColors.ink }}
+            style={{
+              fontFamily: "Inter",
+              fontWeight: 600,
+              fontSize: 64,
+              lineHeight: 1.08,
+              color: ogColors.ink,
+            }}
           >
             {product.name}
           </span>
-          <span style={{ fontFamily: "Geist", fontSize: 34, color: ogColors.ink }}>{price}</span>
+          <span style={{ fontFamily: "Inter", fontSize: 34, color: ogColors.ink }}>{price}</span>
         </div>
         <OgFooter tagline="Made by hand" />
       </div>
     </div>,
     {
       ...size,
-      fonts: await ogFonts(`${product.material.toUpperCase()}${product.name}${price}Nord & ClayMade by hand`),
+      fonts: await ogFonts(`${product.material.toUpperCase()}${product.name}${price}EcommerceMade by hand`),
     },
   );
 }

@@ -8,7 +8,7 @@ import { Spinner } from "./spinner";
 
 export const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 press items-center justify-center gap-2 whitespace-nowrap",
+    "relative inline-flex max-w-full shrink-0 press items-center justify-center gap-2 text-center whitespace-normal",
     "rounded-md font-medium select-none",
     "disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
@@ -27,11 +27,11 @@ export const buttonVariants = cva(
         link: "h-auto rounded-xs px-0 text-ink underline decoration-border-strong underline-offset-4 hover:decoration-ink",
       },
       size: {
-        sm: "h-8 px-3 text-sm",
-        md: "h-touch px-4 text-sm",
-        lg: "h-12 px-6 text-base",
+        sm: "min-h-touch px-3 py-2 text-sm",
+        md: "min-h-touch px-4 py-2 text-sm",
+        lg: "min-h-12 px-6 py-3 text-base",
         icon: "size-touch",
-        "icon-sm": "size-8",
+        "icon-sm": "size-touch",
       },
     },
     compoundVariants: [{ variant: "link", className: "h-auto px-0" }],

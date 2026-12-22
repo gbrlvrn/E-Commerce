@@ -31,7 +31,7 @@ let client: Stripe | null = null;
 export function getStripe(): Stripe {
   const { STRIPE_SECRET_KEY } = serviceEnv("stripe");
   client ??= new Stripe(STRIPE_SECRET_KEY, {
-    appInfo: { name: "Nord & Clay" },
+    appInfo: { name: "Ecommerce" },
     maxNetworkRetries: 2,
     ...testApiOverride(STRIPE_SECRET_KEY),
   });

@@ -77,7 +77,7 @@ function Styleguide() {
       </header>
       <main id="main" tabIndex={-1} className="container-page pb-24 outline-none">
         <div className="flex max-w-prose flex-col gap-4 py-16">
-          <h1 className="font-display text-5xl tracking-display">Nord &amp; Clay design system</h1>
+          <h1 className="font-display text-5xl tracking-display">Ecommerce design system</h1>
           <p className="text-md text-ink-muted">
             Tokens, components and states for the storefront and back office. Source of truth for color is{" "}
             <code className="font-mono text-sm">lib/design/tokens.ts</code>; the full rationale lives in{" "}

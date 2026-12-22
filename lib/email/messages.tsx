@@ -19,7 +19,7 @@ async function build(subject: string, element: ReactElement): Promise<Omit<Email
 }
 
 export function passwordResetEmail(name: string, url: string) {
-  return build("Reset your Nord & Clay password", <PasswordResetEmail name={name} url={url} />);
+  return build("Reset your Ecommerce password", <PasswordResetEmail name={name} url={url} />);
 }
 
 export function orderConfirmationEmail(order: OrderEmailData) {
@@ -39,7 +39,7 @@ export function staffMentionEmail(data: MentionEmailData) {
 }
 
 export function staffInviteEmail(data: InviteEmailData) {
-  return build("You’re invited to the Nord & Clay team", <StaffInviteEmail data={data} />);
+  return build("You’re invited to the Ecommerce team", <StaffInviteEmail data={data} />);
 }
 
 export function backInStockEmail(data: BackInStockEmailData) {

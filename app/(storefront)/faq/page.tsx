@@ -8,7 +8,7 @@ import { JsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Frequently asked questions",
-  description: "Answers about payment, shipping, caring for stoneware and linen, and returns at Nord & Clay.",
+  description: "Answers about payment, shipping, caring for stoneware and linen, and returns at Ecommerce.",
   alternates: { canonical: "/faq" },
 };
 

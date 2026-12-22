@@ -6,7 +6,7 @@ import { journalDate, journalPosts } from "@/lib/content/journal";
 
 export const metadata: Metadata = {
   title: "Journal",
-  description: "Notes from the Nord & Clay studio: how things are made, glaze notes and care guides.",
+  description: "Notes from the Ecommerce studio: how things are made, glaze notes and care guides.",
   alternates: { canonical: "/journal" },
 };
 

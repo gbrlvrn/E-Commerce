@@ -5,7 +5,7 @@ import { LAST_UPDATED, privacySections } from "@/lib/content/pages";
 
 export const metadata: Metadata = {
   title: "Privacy policy",
-  description: "What Nord & Clay collects, why, who it is shared with and how to have it deleted.",
+  description: "What Ecommerce collects, why, who it is shared with and how to have it deleted.",
   alternates: { canonical: "/privacy" },
 };
 

@@ -64,7 +64,7 @@ async function Results({ searchParams }: { searchParams: PageProps<"/search">["s
         <h1 className="font-display text-4xl tracking-display">
           {query ? (
             <>
-              Results for <span className="italic">“{query}”</span>
+              Results for <span className="text-accent">“{query}”</span>
             </>
           ) : (
             "Search"

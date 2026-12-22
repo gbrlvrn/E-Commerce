@@ -1,9 +1,9 @@
-# Nord & Clay
+# Ecommerce
 
 A production-grade commerce platform for a fictional ceramics and linen studio: a storefront plus a full back office
 (orders, inventory, CRM, analytics). Built as a portfolio piece.
 
-![The Nord & Clay storefront home page](docs/screenshots/home.webp)
+![The Ecommerce storefront home page](docs/screenshots/home.webp)
 
 ## The case
 

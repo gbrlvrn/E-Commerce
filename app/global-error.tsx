@@ -21,7 +21,7 @@ export default function GlobalError({
             {error.digest ? `Error ${error.digest}` : "Error"}
           </p>
           <h1 className="max-w-2xl text-3xl font-medium text-balance">
-            Nord &amp; Clay is having trouble loading.
+            Ecommerce is having trouble loading.
           </h1>
           <p className="max-w-prose text-md text-ink-muted">
             It isn’t anything you did. Please try again in a moment.

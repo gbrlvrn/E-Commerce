@@ -13,7 +13,7 @@ import { can } from "@/lib/auth/permissions";
 import { getCurrentUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s · Admin · Nord & Clay" },
+  title: { default: "Admin", template: "%s · Admin · Ecommerce" },
   robots: { index: false, follow: false },
 };
 

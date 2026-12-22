@@ -41,7 +41,7 @@ function firstIssue(error: { issues: { message: string }[] }): string {
 }
 
 export const auth = betterAuth({
-  appName: "Nord & Clay",
+  appName: "Ecommerce",
   baseURL: authEnv.BETTER_AUTH_URL,
   secret: authEnv.BETTER_AUTH_SECRET,
   database: drizzleAdapter(db, {

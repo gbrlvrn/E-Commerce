@@ -1,5 +1,5 @@
 /**
- * The Nord & Clay catalog: 24 products across 4 collections. Prices are in
+ * The Ecommerce catalog: 24 products across 4 collections. Prices are in
  * centavos (₱1,150.00 = 115000) and include VAT.
  */
 

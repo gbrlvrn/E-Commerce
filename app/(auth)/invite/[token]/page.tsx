@@ -44,7 +44,7 @@ async function InviteGate({ params }: Pick<PageProps<"/invite/[token]">, "params
   const intro = (
     <p className="text-ink-muted">
       {invite.inviterName ?? "An admin"} invited <span className="font-medium text-ink">{invite.email}</span>{" "}
-      to the Nord &amp; Clay team as {roleLabel.toLowerCase()}. The link works until{" "}
+      to the Ecommerce team as {roleLabel.toLowerCase()}. The link works until{" "}
       {orderDate.format(invite.expiresAt)}.
     </p>
   );

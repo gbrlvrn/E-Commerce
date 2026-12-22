@@ -28,7 +28,7 @@ export function StaffMentionEmail({ data }: { data: MentionEmailData }) {
         Open the customer
       </Button>
       <Text style={{ ...emailMuted, marginTop: "24px" }}>
-        Internal notes are only visible to the Nord &amp; Clay team.
+        Internal notes are only visible to the Ecommerce team.
       </Text>
     </EmailLayout>
   );

@@ -1,5 +1,5 @@
 /**
- * Copy for the studio and help pages. Nord & Clay is a fictional studio built
+ * Copy for the studio and help pages. Ecommerce is a fictional studio built
  * as a portfolio project; the policy pages say so plainly rather than
  * pretending to be a real business's legal terms.
  */
@@ -220,7 +220,7 @@ export const aboutSections: ContentSection[] = [
   {
     heading: "Made slowly, on purpose",
     paragraphs: [
-      "Nord & Clay started as a single wheel in a Quezon City garage and grew into a small studio that throws, glazes and fires everything in house. Linen is cut and sewn a few streets away by a two-person workroom we’ve worked with from the start.",
+      "We started with a single wheel in a Quezon City garage and grew into a small studio that throws, glazes and fires everything in house. Linen is cut and sewn a few streets away by a two-person workroom we’ve worked with from the start.",
       "We make in small batches, around forty pieces a firing, so a glaze you love may sell out before the next kiln opens. We’d rather make fewer, better things than keep a warehouse full.",
     ],
   },

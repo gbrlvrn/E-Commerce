@@ -26,7 +26,7 @@ export default async function Image() {
       <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
         <span
           style={{
-            fontFamily: "Geist",
+            fontFamily: "Inter",
             fontWeight: 500,
             fontSize: 24,
             letterSpacing: 2,
@@ -38,9 +38,10 @@ export default async function Image() {
         </span>
         <span
           style={{
-            fontFamily: "Instrument Serif",
-            fontSize: 92,
-            lineHeight: 1.02,
+            fontFamily: "Inter",
+            fontWeight: 600,
+            fontSize: 80,
+            lineHeight: 1.08,
             color: ogColors.ink,
             maxWidth: 940,
           }}
@@ -52,7 +53,7 @@ export default async function Image() {
     </div>,
     {
       ...size,
-      fonts: await ogFonts(`${headline}${kicker.toUpperCase()}Nord & Clay${site.tagline}`),
+      fonts: await ogFonts(`${headline}${kicker.toUpperCase()}Ecommerce${site.tagline}`),
     },
   );
 }

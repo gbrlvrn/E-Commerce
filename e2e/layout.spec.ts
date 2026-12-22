@@ -8,6 +8,19 @@ import { storageState } from "./support/accounts";
  */
 const WIDTHS = [360, 768, 1280, 1920] as const;
 
+test("home remains usable with 200% text on a narrow screen", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = "200%";
+  });
+  await expect(page.getByRole("button", { name: /^Cart/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Shop all pieces", exact: true })).toBeVisible();
+  expect(
+    await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth),
+  ).toBeLessThanOrEqual(0);
+});
+
 async function check(page: Page, path: string) {
   const errors: string[] = [];
   page.on("console", (message) => {

@@ -8,7 +8,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Questions about an order, a piece or a commission? Write to the Nord & Clay studio.",
+  description: "Questions about an order, a piece or a commission? Write to the Ecommerce studio.",
   alternates: { canonical: "/contact" },
 };
 

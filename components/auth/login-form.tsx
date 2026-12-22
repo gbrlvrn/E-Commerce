@@ -172,7 +172,7 @@ export function LoginForm({ next, googleEnabled }: LoginFormProps) {
       </form>
 
       <p className="text-sm text-ink-muted">
-        New to Nord &amp; Clay?{" "}
+        New to Ecommerce?{" "}
         <Link
           href={next ? `/register?next=${encodeURIComponent(next)}` : "/register"}
           className="rounded-xs text-ink underline underline-offset-4 focus-visible:focus-ring"

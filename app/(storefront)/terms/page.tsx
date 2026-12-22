@@ -5,7 +5,7 @@ import { LAST_UPDATED, termsSections } from "@/lib/content/pages";
 
 export const metadata: Metadata = {
   title: "Terms of sale",
-  description: "How orders, payment, handmade variation and discount codes work at Nord & Clay.",
+  description: "How orders, payment, handmade variation and discount codes work at Ecommerce.",
   alternates: { canonical: "/terms" },
 };
 

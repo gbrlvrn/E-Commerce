@@ -5,7 +5,7 @@ import "lenis/dist/lenis.css";
 import { ReactLenis } from "lenis/react";
 import type { ReactNode } from "react";
 
-import { usePrefersReducedMotion } from "@/lib/hooks/use-media-query";
+import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks/use-media-query";
 
 /**
  * Lenis smooth scrolling for the storefront only. It is not mounted when the
@@ -14,10 +14,13 @@ import { usePrefersReducedMotion } from "@/lib/hooks/use-media-query";
  */
 export function SmoothScroll({ children }: { children: ReactNode }) {
   const reducedMotion = usePrefersReducedMotion();
+  const touchInput = useMediaQuery("(pointer: coarse)", true);
 
   return (
     <>
-      {reducedMotion ? null : <ReactLenis root options={{ lerp: 0.12, anchors: true, syncTouch: false }} />}
+      {reducedMotion || touchInput ? null : (
+        <ReactLenis root options={{ lerp: 0.12, anchors: true, syncTouch: false }} />
+      )}
       {children}
     </>
   );

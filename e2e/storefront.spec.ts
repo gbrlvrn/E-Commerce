@@ -1,6 +1,21 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("browsing as a guest", () => {
+  test("collection tabs change the catalog preview and support keyboard navigation", async ({ page }) => {
+    await page.goto("/");
+    const tabs = page.getByRole("tablist", { name: "Choose a collection" });
+    const linen = tabs.getByRole("tab", { name: "Linen" });
+    await linen.click();
+    await expect(linen).toHaveAttribute("aria-selected", "true");
+    const panel = page.getByRole("tabpanel", { name: "Linen" });
+    await expect(panel.getByRole("heading", { name: "Linen", exact: true })).toBeVisible();
+    await expect(panel.getByRole("link", { name: "Shop linen" })).toHaveAttribute("href", "/shop/linen");
+    await expect(panel.getByRole("article").first()).toBeVisible();
+    await linen.press("Home");
+    await expect(tabs.getByRole("tab").first()).toHaveAttribute("aria-selected", "true");
+    await expect(page).toHaveURL("/");
+  });
+
   test("home → shop → product → cart", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Made slowly");

@@ -4,7 +4,7 @@ import { Body, Container, Head, Hr, Html, Link, Preview, Section, Text } from "r
 import { site } from "@/lib/site";
 
 /**
- * Shared frame for every Nord & Clay email. Colors mirror the design tokens
+ * Shared frame for every Ecommerce email. Colors mirror the design tokens
  * in app/globals.css; email clients need them as literal values. Inline
  * styles only: no web fonts or stylesheets survive every client.
  */

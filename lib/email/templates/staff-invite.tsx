@@ -12,10 +12,10 @@ export interface InviteEmailData {
 
 export function StaffInviteEmail({ data }: { data: InviteEmailData }) {
   return (
-    <EmailLayout preview={`${data.inviterName} invited you to the Nord & Clay team`}>
-      <Text style={emailHeading}>Join the Nord &amp; Clay team</Text>
+    <EmailLayout preview={`${data.inviterName} invited you to the Ecommerce team`}>
+      <Text style={emailHeading}>Join the Ecommerce team</Text>
       <Text style={emailText}>
-        {data.inviterName} invited you to the Nord &amp; Clay back office as {data.roleLabel}.
+        {data.inviterName} invited you to the Ecommerce back office as {data.roleLabel}.
       </Text>
       <Text style={emailText}>
         Sign in or create an account with {data.email}, then accept the invitation. The link works until{" "}

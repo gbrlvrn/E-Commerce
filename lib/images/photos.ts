@@ -36,5 +36,5 @@ export function unsplashSource(id: string, ratio: AspectRatio = "4:5") {
 }
 
 export function unsplashProfileUrl(username: string) {
-  return `https://unsplash.com/@${username}?utm_source=nord_and_clay&utm_medium=referral`;
+  return `https://unsplash.com/@${username}?utm_source=ecommerce_demo&utm_medium=referral`;
 }

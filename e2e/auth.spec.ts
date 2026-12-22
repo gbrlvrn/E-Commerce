@@ -33,7 +33,7 @@ test.describe("customer", () => {
     // The proxy answers 403 while the 5-minute session cache is fresh; after that the admin
     // layout's own check (the authoritative one) renders the same page inside a stream.
     await page.goto("/admin");
-    await expect(page.getByRole("heading", { name: "This area is for the Nord & Clay team" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "This area is for the Ecommerce team" })).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Admin sections" })).toHaveCount(0);
   });
 

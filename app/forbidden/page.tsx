@@ -17,7 +17,7 @@ export default function ForbiddenPage() {
       <main id="main" tabIndex={-1} className="outline-none">
         <StatusPage
           code="403"
-          title="This area is for the Nord & Clay team"
+          title="This area is for the Ecommerce team"
           description={
             <p>
               You’re signed in with a customer account. Your orders, addresses and wishlist are in your

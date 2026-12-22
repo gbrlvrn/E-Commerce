@@ -158,7 +158,7 @@ export function AdminSidebar() {
       >
         {collapsed ? (
           <span aria-hidden="true" className="font-display text-xl">
-            N<span className="italic">&amp;</span>C
+            E
           </span>
         ) : (
           <Wordmark href="/admin" />

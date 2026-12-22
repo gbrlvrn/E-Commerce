@@ -51,7 +51,7 @@ async function PackingSlip({ params }: { params: PageProps<"/admin/orders/[id]/p
       <article className="flex flex-col gap-8 rounded-md border border-border bg-surface p-12 text-ink print:border-0 print:p-0">
         <header className="flex items-start justify-between gap-6">
           <div>
-            <p className="font-display text-2xl">Nord &amp; Clay</p>
+            <p className="font-display text-2xl">Ecommerce</p>
             <p className="text-sm text-ink-muted">Handmade in Quezon City</p>
           </div>
           <div className="text-right">

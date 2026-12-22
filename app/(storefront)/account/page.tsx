@@ -55,9 +55,7 @@ async function Overview() {
 
       {can(user.role, "admin:access") ? (
         <div className="flex flex-col items-start gap-4 rounded-md border border-border bg-surface-muted p-6">
-          <p className="text-ink-muted">
-            You’re on the Nord &amp; Clay team, so the back office is open to you.
-          </p>
+          <p className="text-ink-muted">You’re on the Ecommerce team, so the back office is open to you.</p>
           <Button asChild>
             <Link href="/admin">
               <LayoutDashboard aria-hidden="true" size={16} strokeWidth={1.5} />

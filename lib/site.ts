@@ -1,10 +1,9 @@
 /** Brand facts used across metadata, layout and copy. */
 export const site = {
-  name: "Nord & Clay",
+  name: "Ecommerce",
   tagline: "Handmade ceramics and linen",
-  description:
-    "Nord & Clay is a small studio making stoneware, linen and objects for the home, thrown and sewn by hand in small batches.",
-  email: "hello@nordandclay.studio",
+  description: "Ecommerce is a demo online store for handmade stoneware, linen and objects for the home.",
+  email: "hello@example.com",
   /** Defaults; the live values are in store_settings. */
   freeShippingThresholdCents: 350_000,
   flatShippingCents: 15_000,

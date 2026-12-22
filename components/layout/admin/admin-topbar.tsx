@@ -19,7 +19,7 @@ function MobileAdminNav() {
         <Menu aria-hidden="true" size={20} strokeWidth={1.5} />
         <span className="sr-only">Open admin menu</span>
       </SheetTrigger>
-      <SheetContent side="left" title="Nord & Clay admin">
+      <SheetContent side="left" title="Ecommerce admin">
         <nav aria-label="Admin sections" className="p-3">
           <AdminNavList onNavigate={() => setOpen(false)} />
         </nav>

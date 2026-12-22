@@ -23,9 +23,9 @@ const colorGroups: { label: string; tokens: ColorToken[] }[] = [
 ];
 
 const typeScale = [
-  { token: "text-5xl", px: "52 → 88", sample: "Made slowly", display: true },
-  { token: "text-4xl", px: "42 → 64", sample: "Spring glazes", display: true },
-  { token: "text-3xl", px: "34 → 48", sample: "Tableware", display: true },
+  { token: "text-5xl", px: "44 → 80", sample: "Made slowly", display: true },
+  { token: "text-4xl", px: "36 → 56", sample: "Spring glazes", display: true },
+  { token: "text-3xl", px: "32 → 44", sample: "Tableware", display: true },
   { token: "text-2xl", px: "26 → 32", sample: "Ash glaze mug" },
   { token: "text-xl", px: "24", sample: "Order NC-10234" },
   { token: "text-lg", px: "20", sample: "Shipping address" },
@@ -70,7 +70,7 @@ export function Foundations() {
       <Section
         id="type"
         title="Typography"
-        description="Instrument Serif for storefront display headings only; Geist for everything else; Geist Mono for SKUs, order numbers and figures in tables."
+        description="Inter for clear, consistent headings and body copy; Geist Mono for SKUs, order numbers and figures in tables. Semibold headings establish hierarchy without decorative or cursive fonts."
       >
         <ul className="flex flex-col">
           {typeScale.map((row) => (
